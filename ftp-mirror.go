@@ -33,15 +33,15 @@ type Config struct {
 
 func main() {
 	cfg := Config{}
-	flag.StringVar(&cfg.Host, "host", "", "FTP/FTPSサーバーのホストとポート (例: ftp.example.com:21)")
-	flag.StringVar(&cfg.User, "user", "anonymous", "FTPユーザー名")
-	flag.StringVar(&cfg.Password, "pass", "anonymous", "FTPパスワード")
-	flag.StringVar(&cfg.LocalDir, "local", "", "ローカルディレクトリ")
-	flag.StringVar(&cfg.RemoteDir, "remote", "", "リモートディレクトリ")
-	flag.StringVar(&cfg.IgnoreFile, "ignore", "", ".gitignoreファイルのパス (未指定時は .\\.gitignore)")
+	flag.StringVar(&cfg.Host, "host", "", "ホスト名:ポート番号")
+	flag.StringVar(&cfg.User, "user", "anonymous", "ユーザー名")
+	flag.StringVar(&cfg.Password, "pass", "anonymous", "パスワード")
+	flag.StringVar(&cfg.LocalDir, "local", "", "ローカルフォルダ")
+	flag.StringVar(&cfg.RemoteDir, "remote", "", "リモートフォルダ")
+	flag.StringVar(&cfg.IgnoreFile, "ignore", "", ".gitignoreファイルのパス (未指定時は ./.gitignore)")
 	flag.StringVar(&cfg.TLSMode, "tls", "none", "TLSモード: none | explicit | implicit")
 	flag.BoolVar(&cfg.Insecure, "insecure", false, "TLS検証をスキップ（自己署名証明書など）")
-	flag.BoolVar(&cfg.DryRun, "dry-run", false, "実際のファイル操作を行わず動作のみ表示する")
+	flag.BoolVar(&cfg.DryRun, "dry-run", false, "実際のファイル操作を行わず動作のみ表示")
 	
 	flag.Usage = func() {
 		fmt.Println("Usage: ftp-mirror [options]")
@@ -173,7 +173,7 @@ func buildDialOptions(cfg Config) ([]ftp.DialOption, error) {
 		}
 		return opts, nil
 	default:
-		return nil, fmt.Errorf("未対応の -tls-mode です: %s (none, explicit, implicit のいずれかを指定してください)", cfg.TLSMode)
+		return nil, fmt.Errorf("未対応の -tls です: %s (none, explicit, implicit のいずれかを指定してください)", cfg.TLSMode)
 	}
 }
 
